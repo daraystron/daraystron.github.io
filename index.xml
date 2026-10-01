@@ -6,8 +6,15 @@
     <description>Recent content on OODA Agency Theory (OAT) - Aystron Research Program</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 22 Apr 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Sep 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://aystron.ai/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI Alignment: What Can OODA Agency Theory Contribute?</title>
+      <link>https://aystron.ai/notes/ai_alignment_and_ooda_agency_theory/</link>
+      <pubDate>Sun, 27 Sep 2026 00:00:00 +0000</pubDate>
+      <guid>https://aystron.ai/notes/ai_alignment_and_ooda_agency_theory/</guid>
+      <description>&lt;h1 id=&#34;ai-alignment-what-can-ooda-agency-theory-contribute&#34;&gt;AI Alignment: What Can OODA Agency Theory Contribute?&lt;/h1&gt;&#xA;&lt;p&gt;&lt;strong&gt;Dar Aystron&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;Independent Researcher&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;Much of the current discussion about AI alignment concerns training models to behave appropriately and building external safeguards that prevent undesirable actions. Both are important. Public frameworks such as &lt;a href=&#34;https://model-spec.openai.com/&#34;&gt;OpenAI&amp;rsquo;s Model Spec&lt;/a&gt; and &lt;a href=&#34;https://www.anthropic.com/constitution&#34;&gt;Claude&amp;rsquo;s Constitution&lt;/a&gt; already address how models should consider potential harms to users and others, and agent runtimes are beginning to enforce external boundaries independently of the model.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Looking Back Through the Architecture</title>
       <link>https://aystron.ai/logs/paper12_publication/</link>

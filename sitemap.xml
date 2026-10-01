@@ -2,13 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://aystron.ai/notes/ai_alignment_and_ooda_agency_theory/</loc>
+    <lastmod>2026-09-27T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://aystron.ai/notes/</loc>
+    <lastmod>2026-09-27T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://aystron.ai/</loc>
+    <lastmod>2026-09-27T00:00:00+00:00</lastmod>
+  </url><url>
     <loc>https://aystron.ai/logs/</loc>
     <lastmod>2026-04-22T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://aystron.ai/logs/paper12_publication/</loc>
-    <lastmod>2026-04-22T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://aystron.ai/</loc>
     <lastmod>2026-04-22T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://aystron.ai/papers/paper12/</loc>
@@ -33,9 +39,6 @@
     <lastmod>2026-04-02T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://aystron.ai/notes/oat_self_analysis/</loc>
-    <lastmod>2026-04-02T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>https://aystron.ai/notes/</loc>
     <lastmod>2026-04-02T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://aystron.ai/logs/fourth_publication/</loc>

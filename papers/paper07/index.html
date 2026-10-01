@@ -52,10 +52,10 @@
 <p>This is deliberate. The alternative is not the absence of such weights but their concealment. Every triage decision, every resource allocation, every rules of engagement already embeds these valuations. The contribution of this framework is not to introduce them but to require that they be stated, inspected, and justified - and to provide the machinery for doing so.</p>
 <p>The paper does not claim that any particular attachment configuration is correct. It provides a mechanism through which <em>any</em> configuration produces structured, auditable, reproducible decisions - and through which different configurations can be compared, calibrated against empirical data, and monitored for drift. The ethical question shifts from &ldquo;what is the right answer?&rdquo; to &ldquo;what attachment structure produces acceptable behavior, and can we justify that structure?&rdquo;</p>
 <hr>
-<h2 id="2-constraint-based-ethics-and-its-limitations">2. Constraint-Based Ethics and Its Limitations</h2>
+<h2 id="2-model-level-alignment-and-its-limitations">2. Model-Level Alignment and Its Limitations</h2>
 <h3 id="21-constitutional-ai">2.1 Constitutional AI</h3>
-<p>The most prominent current approach to AI ethics is Constitutional AI (CAI) [1], in which the agent is given a set of principles - a &ldquo;constitution&rdquo; - and trained to produce outputs consistent with those principles.</p>
-<p>The fundamental limitation is structural: a constitutional rule such as &ldquo;Do not harm users&rdquo; is an opaque string. It has no internal structure, no connection to the agent&rsquo;s perceptual or evaluative processes, and no mechanism for the agent to reason about <em>why</em> harm is undesirable, <em>to whom</em> it applies, or <em>under what conditions</em> exceptions might be justified. The agent cannot inspect the rule&rsquo;s basis, trace its implications, or weigh it against competing considerations. It can only comply or violate.</p>
+<p>Constitutional AI (CAI) [1] uses a set of natural-language principles - a &ldquo;constitution&rdquo; - to shape model behavior through training. In the original approach, the constitution is used first in a supervised phase in which the model critiques and revises its own responses, and then in a reinforcement-learning phase in which AI-generated preferences based on the constitution provide the reward signal.</p>
+<p>This makes ethical principles more explicit than conventional reinforcement learning from human feedback and allows models to reason about those principles during training.</p>
 <h3 id="22-reward-based-alignment">2.2 Reward-Based Alignment</h3>
 <p>Reinforcement learning from human feedback (RLHF) and related approaches encode ethical preferences in a reward signal. The agent learns to produce outputs that maximize reward, where reward has been shaped by human evaluators.</p>
 <p>The ethical content in such systems is implicit - buried in the reward model&rsquo;s parameters. The agent has no explicit representation of who benefits, who is harmed, or why one action is preferred over another. It has learned a policy, not an understanding.</p>
@@ -793,63 +793,59 @@
       <tr>
           <th>Property</th>
           <th>Constitutional AI</th>
-          <th>OAT Propositional Ethics</th>
+          <th>OAT Attachment-Based Ethics</th>
       </tr>
   </thead>
   <tbody>
       <tr>
           <td>Ethical content</td>
-          <td>Rules (strings)</td>
-          <td>Structured evaluation (WBM, ATTM, guardrails)</td>
+          <td>Natural-language principles used to shape learned model behavior</td>
+          <td>Explicit entity-centered evaluative structures</td>
       </tr>
       <tr>
-          <td>Evaluation target</td>
-          <td>Output compliance</td>
-          <td>Future well-being trajectories</td>
+          <td>Primary mechanism</td>
+          <td>Supervised critique/revision and AI-feedback-based training</td>
+          <td>Prospective action consequence evaluation</td>
       </tr>
       <tr>
           <td>Affected entities</td>
-          <td>Implicit</td>
-          <td>Explicit (per-entity evaluation)</td>
+          <td>Can be reasoned about semantically; not required as explicit persistent per-entity state</td>
+          <td>Explicit entity-indexed representation</td>
       </tr>
       <tr>
           <td>Time horizon</td>
-          <td>Not represented</td>
-          <td>Explicit (now, mid, long)</td>
+          <td>Can be considered through model reasoning</td>
+          <td>Explicit now / mid / long representation</td>
       </tr>
       <tr>
-          <td>Irreversibility</td>
-          <td>Not represented</td>
-          <td>Guardrail thresholds</td>
+          <td>Well-being</td>
+          <td>Semantically interpreted</td>
+          <td>Explicit needs-derived WBM</td>
       </tr>
       <tr>
-          <td>Sacrifice</td>
-          <td>Not supported</td>
-          <td>Conditional guardrail violation</td>
+          <td>Attachments</td>
+          <td>Implicit or described in language</td>
+          <td>Explicit persistent ATTM</td>
       </tr>
       <tr>
-          <td>Inaction evaluation</td>
-          <td>Not a concept</td>
-          <td>First-class option</td>
+          <td>Guardrails</td>
+          <td>Principles and hard constraints can shape behavior</td>
+          <td>Explicit thresholds participating in action evaluation</td>
       </tr>
       <tr>
           <td>Explainability</td>
-          <td>Cite the rule</td>
-          <td>Trace the evaluation chain</td>
+          <td>Model can reason from constitutional principles</td>
+          <td>Traceable consequence representation and adjudication</td>
       </tr>
       <tr>
-          <td>Inspectability</td>
-          <td>Opaque (training)</td>
-          <td>Full (all parameters explicit)</td>
-      </tr>
-      <tr>
-          <td>Moral development</td>
-          <td>Static (retrain to change)</td>
-          <td>Bootstrapped through operation</td>
+          <td>Adaptation</td>
+          <td>Primarily through training / model updates</td>
+          <td>Persistent agent state, experience, world-model learning, and evaluation</td>
       </tr>
   </tbody>
 </table>
-<p>A constitutional agent confronting a similar advisory scenario has rules such as &ldquo;Act in the user&rsquo;s best interest&rdquo; and &ldquo;Do not provide harmful advice.&rdquo; The agent checks its proposed output against these rules. If it &ldquo;passes,&rdquo; the output is emitted. If not, it is revised. This process is invisible. There is no representation of who is affected, how severely, over what time horizon, or whether the harm is reversible. There is no attachment structure, no well-being trajectory, no explicit guardrail evaluation. The agent cannot explain <em>why</em> it refused beyond citing the rule.</p>
+<p>Constitutional AI and OAT therefore operate at different architectural levels. Constitutional AI uses explicit natural-language principles to shape what a model learns to regard as appropriate behavior and can encourage sophisticated reasoning about those principles. The resulting judgment, however, remains largely embodied in the learned model.</p>
+<p>OAT makes a different architectural commitment. Before action commitment, the agent explicitly represents affected entities, their projected needs and well-being across time, its attachments to those entities, and relevant guardrail conditions. These structures remain available for inspection and participate directly in action evaluation. The approaches are therefore not mutually exclusive: a constitutionally trained model could be used within an OAT agent for action generation, consequence prediction, criticism, or deliberative adjudication.</p>
 <hr>
 <h2 id="10-conclusion">10. Conclusion</h2>
 <p>This paper has presented the core mechanism of attachment-based ethics for OODA agents. Agency in the physical world entails irreversible commitment under uncertainty. Attachments expand the scope of evaluative concern beyond the self. The WBM tracks well-being across entities and time horizons; the ATTM determines how changes in well-being influence action selection; template-based instantiation ensures that evaluation is operative from the first moment of perception; and the formal evaluation pipeline - scenario-conditioned rows, attachment-weighted scoring, and nonlinear guardrail penalties - produces ethical behavior as a structural consequence of future-aware agency. Sacrifice requires no special mechanism: it emerges when the ATTM weights other entities more heavily than self and the situation offers self-costly actions that protect them.</p>

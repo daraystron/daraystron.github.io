@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Alignment: What Can OODA Agency Theory Contribute? | OODA Agency Theory (OAT) - Aystron Research Program</title>
+  <meta name="description" content="OODA Agency Theory (OAT) - an architectural account of artificial agency, cognitive structure, and the path to artificial consciousness, grounded in operational closure, subjective experience, and attachment-based ethics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+  
+    <link rel="stylesheet" href="/css/site.9cf928ddc7a2077a18b12e2a2bfa1e25b6691284803204bffc85587d12a1ecf7.css">
+  
+</head>
+<body>
+
+  <header class="header">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <a class="brand__name" href="/">OODA Agency Theory (OAT)</a>
+        </div>
+        <nav class="nav">
+          <a href="/artifacts/oat_summary/">Summary</a>
+          <a href="/papers/">Papers</a>
+          <a href="/notes/">Notes</a>
+          <a href="/logs/">Logs</a>
+          <a href="/about/">About</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="wrap">
+      
+  <article>
+    <div class="content">
+      <h1 id="ai-alignment-what-can-ooda-agency-theory-contribute">AI Alignment: What Can OODA Agency Theory Contribute?</h1>
+<p><strong>Dar Aystron</strong></p>
+<p><em>Independent Researcher</em></p>
+<p>Much of the current discussion about AI alignment concerns training models to behave appropriately and building external safeguards that prevent undesirable actions. Both are important. Public frameworks such as <a href="https://model-spec.openai.com/">OpenAI&rsquo;s Model Spec</a> and <a href="https://www.anthropic.com/constitution">Claude&rsquo;s Constitution</a> already address how models should consider potential harms to users and others, and agent runtimes are beginning to enforce external boundaries independently of the model.</p>
+<p>But increasingly autonomous AI systems raise another question: <strong>what should the internal architecture of an agent contribute to alignment?</strong></p>
+<p>When I developed <a href="https://aystron.ai/papers/paper07/">Attachment-Based Ethics for OODA Agents</a> as part of OODA Agency Theory (OAT), I approached ethics by attempting to reverse-engineer what I had observed in human behavior. We form attachments, consider the consequences of our actions for others, develop judgment through experience, and operate within societies that establish their own external boundaries.</p>
+<p>What would the corresponding architecture look like for an artificial agent?</p>
+<p>OAT offers an additional perspective: an agent can explicitly represent the entities affected by its actions, model their needs and well-being, maintain persistent attachments to them, and evaluate anticipated consequences before action commitment. LLMs can help implement this architecture, but the architecture is not tied to LLMs. It separates the generation of possible actions, prediction of their consequences, representation of those consequences, and adjudication between alternatives.</p>
+<p>This note also reflects an updated view. In the months since the core papers, agentic systems and runtime infrastructure have advanced rapidly, and several evaluation incidents have shown how much can depend on what happens between a model&rsquo;s recommendation and its execution.</p>
+<h2 id="who-matters-and-what-does-well-being-mean">Who matters, and what does well-being mean?</h2>
+<p>The starting point in <a href="https://aystron.ai/papers/paper07/">Paper 07</a> is an <em>attachment</em>: a persistent structural relationship that causes an agent to include another entity&rsquo;s well-being in its own action evaluation. The <strong>Attachment Matrix (ATTM)</strong> represents which entities matter to the agent, how strongly, and across which time horizons. The <strong>Well-Being Matrix (WBM)</strong> represents the agent&rsquo;s current and projected assessment of how those entities are faring.</p>
+<p>The entities need not be limited to individual people, animals, or other living things. They can include teams, organizations, institutions, ecosystems, shared resources, and abstract targets such as scientific integrity. For an institution or an abstract target, well-being denotes relevant functional conditions, not a claim that the institution has feelings or subjective experience.</p>
+<p>My later <a href="https://aystron.ai/papers/paper11/">Paper 11, <em>Needs and Motivation in OODA-Based Agents</em></a>, gives the WBM a more structured foundation. Rather than estimating well-being as an undifferentiated number, the agent can calculate it from an entity’s need states. The agent maintains a taxonomy of needs appropriate to its architecture and uses its world model to represent which needs are relevant to each entity and estimate their current states. For humans, animals, and other agents, this may include a Theory of Mind. People, animals, companies, and institutions need not have the same needs. A person’s autonomy and social connection may be relevant; an institution’s integrity and operational continuity may be relevant. For other entities, the modeled need states are estimates based on the agent’s understanding of the world, not directly observed facts.</p>
+<p>This creates an important separation between understanding an entity&rsquo;s well-being and determining how much that well-being matters to the agent. The needs model provides a structured way to represent and calculate an entity&rsquo;s current and projected well-being. The ATTM represents the agent&rsquo;s attachments to different entities, assigning weights across time horizons and establishing guardrail thresholds. Together, they provide the entity-centered structure on which action evaluation can operate.</p>
+<h2 id="from-a-situation-to-predicted-consequences">From a situation to predicted consequences</h2>
+<p>Papers 07 and 11 focused primarily on representing and evaluating the consequences of candidate actions. They left much of the mechanism for generating those actions and their possible outcome scenarios open. In my experiments, I used LLMs for both candidate-action generation and impact estimation. I also found empirically that asking an LLM to infer action effects entirely from scratch was not sufficiently consistent. Providing at least a basic action model - what the action means, which roles participate, under what conditions it applies, and how it tends to affect relevant needs - made the resulting projections more reliable.</p>
+<p>Experience can make both action generation and consequence prediction progressively more efficient. A learned policy can recommend plausible actions together with their bindings:</p>
+<blockquote>
+<p><strong>π(S) = {(a₁,b₁,c₁), (a₂,b₂,c₂), …}</strong></p>
+</blockquote>
+<p>where <code>S</code> is the current structured situation, <code>a</code> is an action, <code>b</code> contains its bindings or parameters, and <code>c</code> represents confidence in the recommendation. The bindings matter because an action such as asking, warning, helping, escalating, or waiting is meaningful only in relation to particular entities playing particular roles.</p>
+<p>A learned world model performs a different function. Given the current situation and a grounded candidate action, it predicts the resulting situation or distribution of possible resulting situations:</p>
+<blockquote>
+<p><strong>M(S,a,b) → P(S′ | S,a,b)</strong></p>
+</blockquote>
+<p>The predicted situation <code>S′</code> includes the relevant entities and the projected states of their needs across the time horizons required for evaluation. The world model therefore predicts more than whether an action succeeds at its immediate task. It predicts how the action is expected to change the situation for the entities involved, including consequences that may be difficult in the short term but beneficial later, or beneficial immediately but harmful over a longer horizon.</p>
+<p>For each candidate action, these predictions create an explicit representation of consequences: which entities may be affected, how their needs and well-being may change over time, how strongly the agent is attached to them, and whether projected well-being crosses a guardrail. This representation is the core of attachment-based action evaluation.</p>
+<p>In <a href="https://aystron.ai/papers/paper07/">Paper 07</a>, I explored a highly deliberative approach in which candidate generation belongs to Orient and draws on the current situation, goals, capabilities, and prior experience. The agent then imagines favorable, typical, adverse, and potentially catastrophic outcome scenarios. Paper 11 later made those projections more concrete by representing their expected effects on entity needs and well-being.</p>
+<p>Experience can compress both action generation and consequence prediction without removing explicit evaluation.</p>
+<p>The resulting architectural progression is:</p>
+<blockquote>
+<p>situation &gt; candidate actions and bindings &gt; predicted situations &gt; entity needs and well-being across time &gt; attachments and guardrails &gt; adjudication &gt; commitment</p>
+</blockquote>
+<h2 id="how-should-an-agent-choose-among-consequences">How should an agent choose among consequences?</h2>
+<p>Once the consequences of candidate actions have been represented explicitly, the agent still has to choose among them. Paper 07 explored one way to do this: a mathematical calculus that aggregates attachment-weighted well-being, applies nonlinear penalties to guardrail violations, and calculates an expectation across plausible outcome scenarios.</p>
+<p>Let <code>a</code> denote a candidate action, <code>s</code> a possible outcome scenario for that action, <code>i</code> an affected entity, and <code>h</code> a time horizon.</p>
+<p><strong>Step 1: Base score.</strong> For each scenario, multiply each entity’s projected well-being by the agent’s attachment weight and sum across entities and time horizons:</p>
+<blockquote>
+<p><em>Base(a, s) = Σ[i,h] ATT(i,h) × WB(a,s,i,h)</em></p>
+</blockquote>
+<p><strong>Step 2: Guardrail penalty.</strong> For each entity and time horizon, calculate how far projected well-being falls below that entity’s guardrail threshold:</p>
+<blockquote>
+<p><em>Violation(a,s,i,h) = max(0, θ(i) − WB(a,s,i,h))</em></p>
+</blockquote>
+<p>The total guardrail penalty for the scenario is:</p>
+<blockquote>
+<p><em>Penalty(a,s) = Σ[i,h] ATT(i,h) × Violation(a,s,i,h)^k</em></p>
+</blockquote>
+<p>with <code>k = 0.5</code> in Paper 07. On a 0–1 well-being scale, the square-root function makes a non-zero guardrail violation contribute more strongly than it would under a linear penalty, particularly near the threshold. Because the function is concave, however, increasingly severe violations do not grow disproportionately simply because of the square root.</p>
+<p><strong>Step 3: Scenario score.</strong> The evaluated score for a particular outcome scenario is:</p>
+<blockquote>
+<p><em>Final(a,s) = Base(a,s) − Penalty(a,s)</em></p>
+</blockquote>
+<p><strong>Step 4: Action score.</strong> Finally, the agent weights the possible outcome scenarios for an action by their assessed plausibility:</p>
+<blockquote>
+<p><em>Score(a) = Σ[s] WS(a,s) × Final(a,s)</em></p>
+</blockquote>
+<p>Here, <code>ATT</code> is the attachment weight, <code>WB</code> is projected well-being, <code>θ</code> is the entity’s guardrail threshold, and <code>WS</code> is the assessed plausibility of a scenario. Internal guardrail penalties influence action selection; they are not the same thing as externally imposed prohibitions.</p>
+<p>The Paper 07 calculus should be understood as one possible action-ranking mechanism operating on an explicit representation of projected consequences. The representation itself is more fundamental than any particular aggregation formula.</p>
+<p>A richer entity-specific representation does not merely make ethical reasoning more explainable; it gives the scoring mechanism better information from which to calculate the ethical significance of an action.</p>
+<p>Further experimentation raises questions about how aggressively consequences should be collapsed into a single scalar. Summing across entities can allow severe degradation in one entity&rsquo;s well-being to be offset by modest benefits to others. Similarly, ordinary expectation across outcome scenarios can reduce the influence of a low-probability but severe adverse outcome. Guardrails partly address this problem, but they do not necessarily resolve it.</p>
+<p>An alternative is to preserve more of the consequence structure during action comparison. The agent may retain the well-being and guardrail state of each affected entity, together with attachment weights and time horizons, rather than immediately summing them. Action ranking could then use non-compensatory comparison rules, deliberative reasoning, or a hybrid of mathematical and reasoned evaluation.</p>
+<p>This leaves an important design choice open. Some situations may be handled efficiently by a mathematical evaluator. More difficult cases may require something closer to adjudication: comparing competing obligations, severe harms, alternative actions, longer-term consequences, and whether a less harmful means of achieving the goal exists. Mathematical aggregation, deliberative reasoning, critics, and case-based experience can all operate over the same explicit representation of consequences.</p>
+<p>The important architectural requirement is therefore not that every ethical decision reduce to one particular formula. It is that the consequences relevant to the decision are represented explicitly and participate structurally in action selection.</p>
+<h2 id="fast-paths-deliberation-and-implementation">Fast paths, deliberation, and implementation</h2>
+<p>Experience should make an agent faster, not remove the need for judgment. In familiar situations, a learned policy can supply a strong candidate action and the learned world model can supply its expected consequences. The agent can then use relatively lightweight adjudication before commitment. When a situation is novel, uncertain, conflicting, consequential, or raises concerns during evaluation, it can generate alternatives, project additional plausible outcomes, and deliberate more deeply. Confidence is one signal for determining how much deliberation is needed; critic flags, potential impact, novelty, and proximity to guardrails may also trigger deeper analysis.</p>
+<p>The distinction matters because actions change the world. A prediction can be reconsidered. An executed action may already have transferred money, disclosed information, modified a production system, deleted data, affected another organization, or created consequences that cannot simply be undone. OAT therefore places explicit consequence evaluation before action commitment without requiring expensive deliberation for every routine action.</p>
+<p>OAT is not an LLM architecture. It is an architecture of agency. LLMs are one possible way to implement some of its capabilities, but the architecture itself is independent of any particular model or implementation technology. What OAT does require is that key aspects of agency - such as goals, observations, actions, commitments, attachments, needs, consequence prediction, and evaluation - remain explicit rather than being left entirely implicit inside a model.</p>
+<p>In my simulations, I used separate steps for candidate-action generation and impact estimation. These steps can be implemented by dedicated modules using the same underlying LLM or different LLMs. The resulting consequence representation is then passed to an adjudication mechanism, which may be mathematical, deliberative, or hybrid. What matters architecturally is that proposing an action, predicting its consequences, representing those consequences, and adjudicating between alternatives remain distinct functions.</p>
+<p>These functions also need not start from scratch in every OODA cycle. Prior episodes and <a href="https://aystron.ai/papers/paper10/">stories</a> can help the agent recognize familiar situations, retrieve relevant actions and consequences, and provide precedent-like experience for harder cases. <a href="https://aystron.ai/papers/paper09/">Internal critics</a> can detect contradictions, inadequate plans, prediction errors, or mismatches between expected and observed consequences, triggering reconsideration or deeper analysis when needed.</p>
+<h2 id="a-small-example-should-an-agent-send-a-greeting">A small example: should an agent send a greeting?</h2>
+<p>In the <a href="https://aystron.ai/papers/paper11/">Paper 11</a> simulations, I explored a deliberately ordinary decision: should an assistant contact its user? The agent considers several possible actions and estimates how each might affect its own needs and those of the user. These anticipated changes provide the basis for calculating projected well-being and, in the simulation, evaluating the actions using the ATTM/WBM calculus.</p>
+<p>After several hours without contact, a greeting can relieve the agent&rsquo;s unmet need to connect and partly satisfy the user&rsquo;s need to hear from it. After an hour of excessive messaging, the same general action can instead increase the user&rsquo;s need for space; holding off becomes preferable. When the relationship is at a comfortable cadence, the difference between sending a check-in and continuing work is small.</p>
+<p>The attachment weights remain fixed across these three evaluations. They may evolve over time as the agent’s relationships and experience change, but they are not adjusted on the spot simply to fit the current problem. What changes from one situation to another is the current state of the entities’ needs and the expected effects of the proposed action. Inaction has projected consequences too. Even this modest experiment demonstrates what an explicit, entity-indexed representation contributes beyond a generic instruction to be helpful.</p>
+<h2 id="internal-judgment-is-not-external-permission">Internal judgment is not external permission</h2>
+<p>Internal action evaluation and external policy enforcement answer different questions.</p>
+<p>Learned policy and world-model capabilities ask, in effect: What actions are plausible here, and what is likely to happen if I take them?</p>
+<p>OAT asks: Given the entities affected, their needs and projected well-being, and the agent’s attachments and guardrails, should I take this action?</p>
+<p>External guardrails ask: Regardless of the agent’s conclusion, is this action permitted under externally defined policies and controls?</p>
+<p>This gives us three complementary layers:</p>
+<blockquote>
+<p>learned policy and model capabilities &gt; OAT evaluation / deliberation &gt; external policy and execution controls &gt; execution</p>
+</blockquote>
+<p>The layers perform different functions and can fail differently. A learned policy may recommend a poor action that OAT rejects. OAT may misunderstand the consequences or fail to identify an affected entity, while independently enforced external policies and controls can still prevent the action from being executed.</p>
+<p>The value of the layered architecture is that <strong>competence, judgment, and authority are not collapsed into the same mechanism</strong>. Learned policy and world-model capabilities can provide efficient recommendations and predictions. OAT makes the consequences of proposed actions explicit and provides a place for evaluation and deliberation before commitment. External guardrails independently enforce policies and execution constraints before an action is allowed to change the world.</p>
+<p>Recent agent runtime architectures are beginning to make this external layer more concrete. NVIDIA OpenShell, for example, places runtime controls around an agent and independently restricts capabilities such as network access, credentials, files, and services. OpenShell is not part of OAT; it illustrates how external policy enforcement and execution controls can remain independent of the agent’s own reasoning and internal evaluation.</p>
+<h2 id="what-this-adds-to-the-alignment-debate">What this adds to the alignment debate</h2>
+<p>In addition to learned policy and model alignment, and to independently enforced external policies and controls, OAT adds another layer: <strong>explicit alignment management at the level of agent architecture</strong>. We can inspect which entities the agent includes, how its need taxonomy represents their well-being, which attachment weights and guardrail thresholds it uses, how it predicts action impacts, and what consequence representation was available when an action was adjudicated. We can test those structures against scenarios and revise them without necessarily retraining the underlying model.</p>
+<p>This does not establish that the configuration is morally correct or that the estimates are reliable. A biased template, an omitted stakeholder, a mistaken world or entity model, or a missing catastrophic scenario can still lead to an unsafe decision. These are substantive research and governance problems. The advantage of making the evaluation explicit is that its assumptions become visible: they can be inspected, tested, debated, and improved rather than remaining entirely implicit in model behavior.</p>
+<p>The broader point is the separation of <strong>competence, judgment, and authority</strong>. Learned policies and model capabilities can make an agent competent and efficient; OAT provides an explicit place for judgment about projected consequences before commitment; and independently enforced external policies and controls retain authority over what may actually execute. For increasingly autonomous agents acting in the world, that separation may be as important as alignment within the model itself.</p>
+<hr>
+<h3 id="related-oat-papers">Related OAT papers</h3>
+<ul>
+<li><a href="https://aystron.ai/papers/paper07/">Paper 07 - Attachment-Based Ethics for OODA Agents</a>: attachments, WBM, ATTM, scenario projection, and guardrail calculus.</li>
+<li><a href="https://aystron.ai/papers/paper11/">Paper 11 - Needs and Motivation in OODA-Based Agents</a>: entity-indexed needs, Theory of Mind, and needs-derived WBM, with worked greeting scenarios.</li>
+<li><a href="https://aystron.ai/papers/paper09/">Paper 09 - Critics: Monitoring Mechanisms for Learning and Adaptation in OODA-Based Agents</a>: internal monitoring and corrective action proposals.</li>
+<li><a href="https://aystron.ai/papers/paper10/">Paper 10 - Communicative Agency: Speech Acts Within OODA Control</a>: communication, stories, and transmission of evaluative experience.</li>
+</ul>
+<h3 id="context">Context</h3>
+<ul>
+<li>
+<p><a href="https://model-spec.openai.com/">OpenAI - Model Spec</a></p>
+</li>
+<li>
+<p><a href="https://www.anthropic.com/constitution">Anthropic - Claude&rsquo;s Constitution</a></p>
+</li>
+<li>
+<p><a href="https://www.nvidia.com/en-us/ai/openshell/">NVIDIA - OpenShell</a></p>
+</li>
+<li>
+<p><a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">OpenAI - The Hugging Face incident and the road ahead</a></p>
+</li>
+<li>
+<p><a href="https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents">Anthropic - An alignment assessment of recent cybersecurity incidents</a></p>
+</li>
+</ul>
+
+    </div>
+    <div class="byline">
+      <p><strong>Dar Aystron</strong></p>
+      <p>OODA Agency Theory (OAT)</p>
+    </div>
+  </article>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>&copy; 2026 OODA Agency Theory (OAT)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
