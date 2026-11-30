@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caring and Moral Judgment in AI Agents: Reading Patricia S. Churchland’s Braintrust | OODA Agency Theory (OAT) - Aystron Research Program</title>
+  <meta name="description" content="OODA Agency Theory (OAT) - an architectural account of artificial agency, cognitive structure, and the path to artificial consciousness, grounded in operational closure, subjective experience, and attachment-based ethics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+  
+    <link rel="stylesheet" href="/css/site.9cf928ddc7a2077a18b12e2a2bfa1e25b6691284803204bffc85587d12a1ecf7.css">
+  
+</head>
+<body>
+
+  <header class="header">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <a class="brand__name" href="/">OODA Agency Theory (OAT)</a>
+        </div>
+        <nav class="nav">
+          <a href="/artifacts/oat_summary/">Summary</a>
+          <a href="/papers/">Papers</a>
+          <a href="/notes/">Notes</a>
+          <a href="/logs/">Logs</a>
+          <a href="/about/">About</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="wrap">
+      
+  <article>
+    <div class="content">
+      <h1 id="caring-and-moral-judgment-in-ai-agents">Caring and Moral Judgment in AI Agents</h1>
+<h2 id="reading-patricia-s-churchlands-braintrust">Reading Patricia S. Churchland’s Braintrust</h2>
+<p><strong>Dar Aystron</strong></p>
+<p><em>Independent Researcher</em></p>
+<p><em>Dedicated to Patrick Stewart, whose Jean-Luc Picard, from The Next Generation to Picard, helped us imagine a future worth building.</em></p>
+<blockquote>
+<p>&ldquo;Starfleet was founded to seek out new life. Well, there it sits!&rdquo;</p>
+</blockquote>
+<ul>
+<li>Captain Jean-Luc Picard, defending Data in <em>Star Trek: The Next Generation</em>, &ldquo;The Measure of a Man&rdquo; (1989).</li>
+</ul>
+<h2 id="why-this-question-now">Why this question now?</h2>
+<p>As AI systems become more capable of acting in the world, the question of their morality becomes practical. An agent may disclose information, allocate resources, influence a person, make a commitment, or change a system on which others depend. Its actions can benefit some parties while harming others. Following an instruction successfully is therefore insufficient as an account of good conduct.</p>
+<p>Should we attribute moral judgment to an artificial agent at all, or should it remain entirely with a human in the loop? As agents become more autonomous and make consequential decisions in seconds or less, is human review of each decision even feasible? Which judgments must the agent make for itself, when should it defer, and how should human oversight and responsibility be maintained?</p>
+<p>Can we specify a set of rules for an artificial agent to follow that would make its conduct moral? Would following those rules be sufficient? Must the agent internalize them - understand their purpose and make them part of its own decision-making? How should it respond when rules conflict or a situation falls outside their scope?</p>
+<p>Alternatively, can we rely on a policy learned through training - a &ldquo;black box&rdquo; that produces apparently appropriate behavior? What evidence would make that sufficient? When the agent encounters unfamiliar situations or competing interests, do we need to inspect how it represents those affected, anticipates consequences, and chooses an action?</p>
+<p>Does moral judgment require reasoning about consequences, drawing on past cases, imagining alternatives, and learning from experience? What must be given to the agent through its initial design and training, and what can develop through its interactions with others?</p>
+<p>What should make an agent care about those affected by its actions? How should that concern shape its decisions, and what would justify calling its judgment moral?</p>
+<p>These questions are becoming practical concerns for AI developers. Anthropic&rsquo;s engagement with philosophers, ethicists, and religious thinkers, together with its work on Claude’s constitution, reflects an interest in how judgment and character develop and remain reliable across circumstances. [1, 2]</p>
+<p>I came to these questions through developing OODA Agency Theory (OAT). Its starting point was constructive. How could we build an agent whose needs, attachments, memory, and anticipated consequences shape its actions? [4]
+As I continue developing OAT, I have been looking for research that could help ground its ideas about caring and moral judgment. This brought me to Patricia S. Churchland’s <em>Braintrust: What Neuroscience Tells Us about Morality</em>.
+Her account connects caring with biology and examines how experience, practical reasoning, and social life contribute to moral judgment. [3]</p>
+<p>Churchland proposes that morality develops through four interacting capacities: caring about others, recognizing their psychological states, solving problems in a social context, and learning social practices. These capacities develop together through biology, experience, and social life. Caring gives others’ well-being significance, understanding others helps anticipate their behavior, and learning expands the ways we can respond. [3]</p>
+<p><em>Braintrust</em> is a comprehensive work covering many aspects of the biological and social foundations of morality. This note is not a review of the book or a full account of Churchland’s approach. While reading it, I found many points of connection with ideas developed in OAT. I want to explore those connections and what they might contribute to constructing artificial agents capable of caring, learning from experience, and exercising moral judgment.</p>
+<h2 id="caring-has-a-biological-history">Caring has a biological history</h2>
+<p>Churchland starts with the nervous system’s role in maintaining an organism’s own well-being. Needs, pain, fear, and reward help organize behavior around survival and corrective action. Her account describes how evolutionary changes in mammals extended this organization of self-care toward offspring and, in some species and circumstances, toward mates, kin, friends, and strangers. The condition of these others becomes something the animal is motivated to protect. [3]</p>
+<p>Biological grounding does not mean that a complete moral code is inherited. Churchland&rsquo;s account gives inherited capacities for caring and learning an important role, while emphasizing how social behavior develops through experience and interaction. Difficult moral questions may require sustained reflection and remain unresolved for a long time. [3] For OAT, this suggests distinguishing the initial organization of an agent’s needs, attachments, and learning capacities from the judgments and practices it develops over time.</p>
+<p>Caring also gives social reasoning its practical substance.
+What we care about helps determine which problems demand attention and which outcomes we consider better or worse.
+In Churchland’s account, these values shape how we resolve conflicts, distribute resources, and negotiate shared practices. [3]</p>
+<p>This helped clarify an intuition behind OAT. An agent needs some basis for treating a change in the world as significant. If another entity’s condition matters to the agent, an anticipated benefit or injury can become a reason to act. Caring supplies motivation that can persist across situations.</p>
+<p>In OAT, attachments represent which entities matter to an agent and how strongly. The needs and well-being representations describe how those entities are faring. Paper 07 develops an Attachment Matrix alongside a Well-Being Matrix, and Paper 11 develops the underlying account of needs. [5, 6] These structures allow a projected effect on another entity to influence the agent&rsquo;s evaluation of an action.</p>
+<p>An entity&rsquo;s well-being and the importance an agent attaches to it are separate questions. Churchland discusses the hypothesis that compassion grows from attachment and sensitivity to another’s distress, without necessarily requiring a special mechanism for simulating their experience. The intensity of concern can depend on the closeness of the relationship. [3] In OAT, representing another&rsquo;s needs, understanding their situation, and attaching significance to their well-being are distinct functions. An agent may understand another entity&rsquo;s needs but have little motivation to help. It may also be strongly motivated to help but misunderstand what that entity needs. Representing these functions explicitly allows us to examine how they work together.</p>
+<p>OAT takes a functional position on caring. Biology provides one implementation of a persistent relationship through which another entity&rsquo;s condition influences an agent&rsquo;s decisions. OAT proposes that an artificial architecture can implement this relationship too. An attachment has operational meaning when it changes the evaluation and selection of actions across situations. [5]</p>
+<p>Attachments can begin through design and develop through interaction. Paper 07 describes initial templates for unfamiliar entities and persistent attachments updated through experience. A newly encountered person can therefore enter the agent&rsquo;s evaluation immediately. Repeated encounters, remembered commitments, and observed consequences give a particular relationship its history. The architecture provides places for initial concern and subsequent development, while the learning and governance of those changes remain implementation questions. [5]</p>
+<p>Biology helps explain how caring develops and why it extends more strongly to some than to others. For OAT, this raises practical questions: which entities should an agent care about, how should those attachments develop, and what should it do when helping one entity could harm another?</p>
+<h2 id="judgment-depends-on-the-situation">Judgment depends on the situation</h2>
+<p>Churchland challenges the expectation that moral competence must rest on exceptionless foundational rules. Everyday practical competence involves responding to circumstances, recognizing competing demands, and drawing on experience. She asks why morality should require a completely different foundation. [3]</p>
+<p>Rules remain valuable. They communicate expectations and preserve lessons that people would otherwise have to learn repeatedly. Applying a rule requires recognizing what is happening, who is involved, and which features of the situation matter. Churchland also suggests that people sometimes invoke a rule afterward to explain a judgment reached through other processes.</p>
+<p>OAT takes a similar position on the sufficiency of rules. Moral judgment requires attention to the situation, the affected entities, their needs, and the anticipated effects of available actions. A fixed set of universal rules cannot supply all of that understanding.</p>
+<p>An agent needs to identify which entities are involved and how its actions may affect them. Recognizing a known entity connects the current situation with what the agent already knows about it - its needs, behavior, relationships, and previous interactions - as well as the agent&rsquo;s attachment to it. For an unfamiliar entity, categorization provides a starting point for estimating its needs and the possible consequences of an action. That initial understanding can develop as the agent learns more.</p>
+<p>Recognizing who is involved is a starting point. Churchland also emphasizes learning how others behave and anticipating their goals, intentions, and emotions. [3] For OAT, this suggests developing models of other agents: what they may need, what they know, what they are trying to achieve, and how they might respond. These models can be revised through interaction. Caring about someone and understanding their situation are distinct capacities that need to work together.</p>
+<p>Time belongs within this representation. A need can become urgent, a commitment can fall due, and an opportunity to help can disappear. An action can provide immediate relief while creating a later difficulty. The agent&rsquo;s judgment depends on the past that produced the situation and the futures its actions could bring about.</p>
+<h2 id="experience-becomes-a-resource-for-judgment">Experience becomes a resource for judgment</h2>
+<p>Churchland describes perception and remembered experience as carrying value. We remember what happened together with some sense of its significance. A harmful encounter can influence what we notice and how we respond when a similar situation occurs. People with different histories may draw on different remembered cases to judge the same present situation. [3]</p>
+<p>Her discussion of case-based reasoning is particularly close to OAT. An OAT episode records observations and relevant internal activity, including reasoning, anticipated consequences, the selected action, and the results available to observation. Later evidence can be associated with that episode as consequences become apparent.</p>
+<p>This gives the agent a basis for revisiting its own judgment. It can examine what it believed, why an action seemed appropriate, and where the outcome differed from its expectations. A past episode can become a useful case because it preserves the relationship between a situation, a decision, and what followed.</p>
+<p>This record also gives us a way to examine a later explanation. Churchland&rsquo;s observation that a rule may be invoked after a judgment raises a concrete question for OAT. OAT’s episodic memory can preserve what the agent considered and how it reached a decision. A later explanation can draw on that history, including the role of rules, predicted consequences, and previous experience.</p>
+<p>The same record can also help the agent apply past experience to a new situation. This requires recognizing relevant similarities and differences. A response that helped one person may be inappropriate for another, and an earlier decision may have depended on an assumption that no longer holds. The recorded reasoning helps the agent judge whether the earlier approach still makes sense.</p>
+<p>Stories and explanations can also provide cases beyond the agent&rsquo;s direct experience. They offer situations, perspectives, choices, and outcomes to consider. Their use depends on how the agent engages with them - what it learns to notice, which alternatives it considers, and how it judges whether a lesson applies. This is one way social learning can extend an agent&rsquo;s experience.</p>
+<h2 id="working-through-competing-demands">Working through competing demands</h2>
+<p>Churchland proposes that moral dilemmas are often resolved through constraint satisfaction. Memory, emotion, analogy, and imagination contribute to working through a situation in which several considerations matter. Her account gives practical problem-solving a central place in moral judgment. [3]</p>
+<p>For OAT, this suggests examining how needs, attachments, commitments, rules, and predicted consequences participate together in evaluating actions. The agent may discover a conflict, seek additional information, or generate an alternative that better accommodates the demands. Which actions it considers is itself part of the problem.</p>
+<p>Anticipating consequences remains important. Churchland questions the feasibility and necessity of an exhaustive calculation of happiness, illustrating the difficulty of comparing very different harms and needs. [3] An agent can attend to consequences while retaining their differences - who may be affected, which needs are involved, when effects may occur, and how uncertain the predictions are.</p>
+<p>Paper 07 explored an attachment-weighted well-being calculation as a constructive, executable mechanism. The subsequent alignment note examined the limitations of aggregation and distinguished representing consequences from choosing how to compare actions. [5, 7] That distinction allows mathematical evaluation, deliberation, and separately enforced protections to have appropriate roles.</p>
+<p>Practical judgment also operates under limits. An agent has incomplete information, uncertain models, finite computation, and limited time. Familiar situations may support a quick response based on learned policies and experience. Novelty or serious conflict may call for more investigation. The consequences of delay belong in that judgment too.</p>
+<p>Churchland’s account helps explain why these capacities belong together. Concern makes a situation matter. Experience helps the agent recognize it. Imagination supplies possible outcomes. Judgment brings those considerations to bear on what to do.</p>
+<h2 id="learning-within-a-social-world">Learning within a social world</h2>
+<p>Churchland describes how social experience shapes moral judgment. People learn from examples, feedback, and discussion about how their actions affect others and what others expect of them. Understanding another person&rsquo;s needs or the history of a practice can lead them to question something they previously accepted. Institutions support cooperation by establishing shared rules and procedures for activities such as trade, resource sharing, and resolving disputes. [3]</p>
+<p>Churchland describes how reliable institutional arrangements can extend trust beyond kin and familiar people. Cooperation becomes possible partly because participants can rely on shared conventions and arrangements that discourage violations. [3] For OAT, one starting point is the classification and template mechanisms developed in Paper 07, including modifiers that increase or decrease attachment weights. An unfamiliar entity can be recognized through its role, institutional relationships, and observed behavior. [5]</p>
+<p>The institutional setting also shapes expectations about actions. In a bank, an agent needs to recognize the kind of transaction taking place, the roles of its participants, and which actions are expected or permitted at each stage. Schank and Abelson’s concept of scripts provides a useful connection here. [9] From an OAT perspective, contextual action modifiers could work alongside attachment modifiers, influencing which actions are considered and how their consequences are evaluated. Developing this connection between institutional context, roles, and action evaluation requires further design.</p>
+<p>OAT agents can learn from the people and other agents they interact with. Feedback can help them recognize needs they missed or correct mistaken assumptions. Observing how others respond can suggest actions they had not considered. Within an organization, an agent also needs to understand its role, who it can consult, and which decisions it is authorized to make.</p>
+<p>Churchland also connects the motivation to learn social practices with attachment and the importance of belonging. Particular practices are acquired through imitation, participation, approval, and correction. Over time, anticipating an action can bring its social consequences into consideration before anyone else responds. [3] For OAT, this suggests that attachments can shape learning as well as immediate action: whose example the agent follows, which feedback matters, and what it carries forward from an encounter. Learning must also leave room to reconsider practices that have been strongly reinforced.</p>
+<p>An agent can learn by comparing what it expected with what actually happened. OAT’s internal critics can identify where predictions were wrong or a policy produced an undesirable result, and propose changes to the relevant models or policies. [8] The design must also specify which changes the agent can make on its own and which require authorization. This is especially important when learning changes which entities the agent cares about or how strongly their well-being influences its decisions.</p>
+<p>External controls determine which actions the agent is permitted to execute. An agent may conclude that an action would be beneficial while still lacking permission to carry it out. For example, it might propose spending money beyond its authorized budget. Hard guardrails can block that action independently of the agent’s judgment. The people and institutions deploying the agent remain responsible for setting these limits and deciding how much authority to delegate. [7]</p>
+<h2 id="what-this-connection-contributes-to-oat">What this connection contributes to OAT</h2>
+<p><em>Braintrust</em> helps ground why attachments are a plausible starting point for moral agency. OAT explores how to implement their functional role explicitly. This leaves further questions about which entities an agent should care about, how it should handle conflicting needs, and what limits should apply to its actions.</p>
+<p>For me, the value of reading Churchland lies in the connections among caring, experience, and practical judgment. OAT brings these together in the architecture. Attachments shape decisions, remembered episodes help the agent respond to new situations, and comparing anticipated consequences with observed results provides a basis for learning</p>
+<p>This gives a practical answer to several of the opening questions. Rules, learned policies, and remembered cases can contribute to action selection within an architecture that explicitly represents affected entities and anticipated effects. Initial templates provide a starting point for concern, and experience can develop particular relationships and improve judgment. Decision records make parts of that process available for inspection. Human oversight can then examine both individual decisions and the structures guiding them, while external controls govern the authority to act.</p>
+<p>OAT is an active research program in which foundational work and implementation inform each other. Churchland’s account provides a basis for examining why these capacities belong in the architecture and how they might develop together. It also keeps the social setting in view. What an agent learns to care about, whose experience it takes seriously, and how its judgments can be challenged remain central questions as we build and study these agents.</p>
+<hr>
+<blockquote>
+<p>&ldquo;Did you ever lose faith in him?&rdquo;</p>
+<p>&ldquo;Never.&rdquo;</p>
+</blockquote>
+<ul>
+<li>Jean-Luc Picard, asked about Data in <em>Star Trek: Picard</em>, &ldquo;Remembrance&rdquo; (2020).</li>
+</ul>
+<h2 id="references-and-related-work">References and related work</h2>
+<ol>
+<li>Anthropic. <a href="https://www.anthropic.com/news/widening-conversation-ai">Widening the conversation on frontier AI</a>.</li>
+<li>Anthropic. <a href="https://www.anthropic.com/constitution">Claude’s Constitution</a>.</li>
+<li>Churchland, Patricia S. <em>Braintrust: What Neuroscience Tells Us about Morality</em>. Princeton University Press, 2011.</li>
+<li>OODA Agency Theory - <a href="https://aystron.ai/">Research Program</a>.</li>
+<li>Paper 07 - <a href="https://aystron.ai/papers/paper07/">Attachment-Based Ethics for OODA Agents.</a></li>
+<li>Paper 11 - <a href="https://aystron.ai/papers/paper11/">Needs and Motivation in OODA-Based Agents.</a></li>
+<li>AI Alignment: <a href="https://aystron.ai/notes/ai_alignment_and_ooda_agency_theory/">What Can OODA Agency Theory Contribute?</a></li>
+<li>Paper 09 - <a href="https://aystron.ai/papers/paper09/">Critics: Monitoring Mechanisms for Learning and Adaptation in OODA-Based Agents.</a></li>
+<li>Schank, R. C., and Abelson, R. P. (1975). <a href="https://ijcai.org/proceedings/1975/23">Scripts, Plans and Knowledge.</a></li>
+</ol>
+
+    </div>
+    <div class="byline">
+      <p><strong>Dar Aystron</strong></p>
+      <p>OODA Agency Theory (OAT)</p>
+    </div>
+  </article>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>&copy; 2026 OODA Agency Theory (OAT)</p>
+    </div>
+  </footer>
+
+</body>
+</html>
