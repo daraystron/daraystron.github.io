@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>OODA Agency Theory (OAT) - Aystron Research Program</title>
+    <title>Artificial Consciousness and Agency Research | OODA Agency Theory (OAT)</title>
     <link>https://aystron.ai/</link>
-    <description>Recent content on OODA Agency Theory (OAT) - Aystron Research Program</description>
+    <description>Recent content on Artificial Consciousness and Agency Research | OODA Agency Theory (OAT)</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
@@ -156,13 +156,6 @@
       <description>&lt;h1 id=&#34;building-the-subject-first-papers-in-the-ooda-agency-theory-series&#34;&gt;Building the Subject: First Papers in the OODA Agency Theory Series&lt;/h1&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Consciousness requires a subject.&lt;br&gt;&#xA;Agency creates the subject.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;I started this work by trying to understand consciousness. I read the theories, studied the frameworks. What I found was abstract - far from anything I could model or build.&lt;/p&gt;&#xA;&lt;p&gt;The turning point was a shift in question. Instead of asking &lt;em&gt;what is consciousness?&lt;/em&gt; I asked: &lt;strong&gt;what would it take to build a system that has a subject?&lt;/strong&gt; Something that persists over time, maintains commitments, and remains itself while learning and changing.&lt;/p&gt;</description>
     </item>
     <item>
-      <title>OAT Summary</title>
-      <link>https://aystron.ai/artifacts/oat_summary/</link>
-      <pubDate>Sat, 07 Mar 2026 00:00:00 +0000</pubDate>
-      <guid>https://aystron.ai/artifacts/oat_summary/</guid>
-      <description>&lt;h1 id=&#34;ooda-agency-theory-oat&#34;&gt;OODA Agency Theory (OAT)&lt;/h1&gt;&#xA;&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;OODA Agency Theory (OAT)&lt;/strong&gt; asks a fundamental question: what architecture allows an artificial system to become an agent - one that persists over time, makes decisions, acts in the world, and can ultimately develop inner experience?&lt;/p&gt;&#xA;&lt;p&gt;By &amp;ldquo;inner experience&amp;rdquo; we mean the existence of agent-relative internal states that the system can perceive and integrate into its control loop. Over time these states accumulate into a subjective stream.&lt;/p&gt;</description>
-    </item>
-    <item>
       <title>Paper 01 - Operational Agency and the Architecture of Closure</title>
       <link>https://aystron.ai/papers/paper01/</link>
       <pubDate>Sat, 07 Mar 2026 00:00:00 +0000</pubDate>
@@ -189,6 +182,13 @@
       <pubDate>Sat, 07 Mar 2026 00:00:00 +0000</pubDate>
       <guid>https://aystron.ai/papers/paper04/</guid>
       <description>&lt;h1 id=&#34;action-realization-in-agentic-systems&#34;&gt;Action Realization in Agentic Systems&lt;/h1&gt;&#xA;&lt;h2 id=&#34;control-commitment-and-execution&#34;&gt;Control, Commitment, and Execution&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;Dar Aystron&lt;/strong&gt;&#xA;&lt;em&gt;Independent Researcher&lt;/em&gt;&lt;/p&gt;&#xA;&lt;hr&gt;&#xA;&lt;h2 id=&#34;abstract&#34;&gt;Abstract&lt;/h2&gt;&#xA;&lt;p&gt;Prior work in this series analyzed artificial agents in terms of operational closure (Paper 01), continuous OODA-based control (Paper 02), and persistent mental state (Paper 03). These foundations specify how an agent observes, orients, decides, and acts over time, and how internally maintained state can persist across control cycles. What remains underspecified is the transition from evaluated possibility to causal commitment.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>OAT Summary</title>
+      <link>https://aystron.ai/artifacts/oat_summary/</link>
+      <pubDate>Sat, 07 Mar 2026 00:00:00 +0000</pubDate>
+      <guid>https://aystron.ai/artifacts/oat_summary/</guid>
+      <description>&lt;h1 id=&#34;ooda-agency-theory-oat&#34;&gt;OODA Agency Theory (OAT)&lt;/h1&gt;&#xA;&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;&lt;strong&gt;OODA Agency Theory (OAT)&lt;/strong&gt; asks a fundamental question: what architecture allows an artificial system to become an agent - one that persists over time, makes decisions, acts in the world, and can ultimately develop inner experience?&lt;/p&gt;&#xA;&lt;p&gt;By &amp;ldquo;inner experience&amp;rdquo; we mean the existence of agent-relative internal states that the system can perceive and integrate into its control loop. Over time these states accumulate into a subjective stream.&lt;/p&gt;</description>
     </item>
     <item>
       <title>About</title>
